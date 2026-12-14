@@ -1,0 +1,191 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- Miwok Aquatic Center dive pool: 22.86 m x 15.24 m x 4.88 m deep.
+       Origin is the pool centre at the water surface (z = 0); the deck is 0.15 m above the water.
+       +x = long axis, +y = short axis, dive tower on the -y side. -->
+  <model name="miwok_dive_pool">
+    <static>true</static>
+    <link name="pool">
+
+      <!-- Floor (top face at z = -4.88) -->
+      <collision name="floor_collision">
+        <pose>0 0 -5.03 0 0 0</pose>
+        <geometry><box><size>22.86 15.24 0.3</size></box></geometry>
+      </collision>
+      <visual name="floor_visual">
+        <pose>0 0 -5.03 0 0 0</pose>
+        <geometry><box><size>22.86 15.24 0.3</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr><metal><albedo_map>materials/textures/floor.png</albedo_map><metalness>0</metalness><roughness>0.8</roughness></metal></pbr>
+        </material>
+      </visual>
+
+      <!-- Walls: floor to deck level, 0.3 m thick -->
+      <collision name="wall_px_collision">
+        <pose>11.58 0 -2.365 0 0 0</pose>
+        <geometry><box><size>0.3 15.84 5.03</size></box></geometry>
+      </collision>
+      <visual name="wall_px_visual">
+        <pose>11.58 0 -2.365 0 0 0</pose>
+        <geometry><box><size>0.3 15.84 5.03</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr><metal><albedo_map>materials/textures/wall_short.png</albedo_map><metalness>0</metalness><roughness>0.8</roughness></metal></pbr>
+        </material>
+      </visual>
+      <collision name="wall_nx_collision">
+        <pose>-11.58 0 -2.365 0 0 0</pose>
+        <geometry><box><size>0.3 15.84 5.03</size></box></geometry>
+      </collision>
+      <visual name="wall_nx_visual">
+        <pose>-11.58 0 -2.365 0 0 0</pose>
+        <geometry><box><size>0.3 15.84 5.03</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr><metal><albedo_map>materials/textures/wall_short.png</albedo_map><metalness>0</metalness><roughness>0.8</roughness></metal></pbr>
+        </material>
+      </visual>
+      <collision name="wall_py_collision">
+        <pose>0 7.77 -2.365 0 0 0</pose>
+        <geometry><box><size>22.86 0.3 5.03</size></box></geometry>
+      </collision>
+      <visual name="wall_py_visual">
+        <pose>0 7.77 -2.365 0 0 0</pose>
+        <geometry><box><size>22.86 0.3 5.03</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr><metal><albedo_map>materials/textures/wall_long.png</albedo_map><metalness>0</metalness><roughness>0.8</roughness></metal></pbr>
+        </material>
+      </visual>
+      <collision name="wall_ny_collision">
+        <pose>0 -7.77 -2.365 0 0 0</pose>
+        <geometry><box><size>22.86 0.3 5.03</size></box></geometry>
+      </collision>
+      <visual name="wall_ny_visual">
+        <pose>0 -7.77 -2.365 0 0 0</pose>
+        <geometry><box><size>22.86 0.3 5.03</size></box></geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+          <pbr><metal><albedo_map>materials/textures/wall_long.png</albedo_map><metalness>0</metalness><roughness>0.8</roughness></metal></pbr>
+        </material>
+      </visual>
+
+      <!-- Deck: 6 m wide concrete surround, top at z = 0.15 -->
+      <collision name="deck_px_collision">
+        <pose>14.73 0 0 0 0 0</pose>
+        <geometry><box><size>6 27.84 0.3</size></box></geometry>
+      </collision>
+      <visual name="deck_px_visual">
+        <pose>14.73 0 0 0 0 0</pose>
+        <geometry><box><size>6 27.84 0.3</size></box></geometry>
+        <material>
+          <ambient>0.82 0.76 0.66 1</ambient>
+          <diffuse>0.82 0.76 0.66 1</diffuse>
+        </material>
+      </visual>
+      <collision name="deck_nx_collision">
+        <pose>-14.73 0 0 0 0 0</pose>
+        <geometry><box><size>6 27.84 0.3</size></box></geometry>
+      </collision>
+      <visual name="deck_nx_visual">
+        <pose>-14.73 0 0 0 0 0</pose>
+        <geometry><box><size>6 27.84 0.3</size></box></geometry>
+        <material>
+          <ambient>0.82 0.76 0.66 1</ambient>
+          <diffuse>0.82 0.76 0.66 1</diffuse>
+        </material>
+      </visual>
+      <collision name="deck_py_collision">
+        <pose>0 10.92 0 0 0 0</pose>
+        <geometry><box><size>23.46 6 0.3</size></box></geometry>
+      </collision>
+      <visual name="deck_py_visual">
+        <pose>0 10.92 0 0 0 0</pose>
+        <geometry><box><size>23.46 6 0.3</size></box></geometry>
+        <material>
+          <ambient>0.82 0.76 0.66 1</ambient>
+          <diffuse>0.82 0.76 0.66 1</diffuse>
+        </material>
+      </visual>
+      <collision name="deck_ny_collision">
+        <pose>0 -10.92 0 0 0 0</pose>
+        <geometry><box><size>23.46 6 0.3</size></box></geometry>
+      </collision>
+      <visual name="deck_ny_visual">
+        <pose>0 -10.92 0 0 0 0</pose>
+        <geometry><box><size>23.46 6 0.3</size></box></geometry>
+        <material>
+          <ambient>0.82 0.76 0.66 1</ambient>
+          <diffuse>0.82 0.76 0.66 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Water surface (visual only) -->
+      <visual name="water_surface">
+        <pose>0 0 -0.005 0 0 0</pose>
+        <geometry><box><size>22.86 15.24 0.01</size></box></geometry>
+        <transparency>0.7</transparency>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <ambient>0.1 0.45 0.8 1</ambient>
+          <diffuse>0.1 0.45 0.8 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- Dive tower (visual landmark): concrete core behind the -y wall,
+           platforms at 3, 5, 7.5 and 10 m overhanging the pool by 1.5 m -->
+      <visual name="tower_core">
+        <pose>0 -9.92 5.4 0 0 0</pose>
+        <geometry><box><size>4 3 10.5</size></box></geometry>
+        <material>
+          <ambient>0.75 0.75 0.75 1</ambient>
+          <diffuse>0.75 0.75 0.75 1</diffuse>
+        </material>
+      </visual>
+      <visual name="platform_10m">
+        <pose>0 -8.02 10.05 0 0 0</pose>
+        <geometry><box><size>3 3.8 0.2</size></box></geometry>
+        <material>
+          <ambient>0.95 0.95 0.95 1</ambient>
+          <diffuse>0.95 0.95 0.95 1</diffuse>
+        </material>
+      </visual>
+      <visual name="platform_7_5m">
+        <pose>1.2 -8.02 7.55 0 0 0</pose>
+        <geometry><box><size>2.4 3.8 0.2</size></box></geometry>
+        <material>
+          <ambient>0.95 0.95 0.95 1</ambient>
+          <diffuse>0.95 0.95 0.95 1</diffuse>
+        </material>
+      </visual>
+      <visual name="platform_5m">
+        <pose>-1.2 -8.02 5.05 0 0 0</pose>
+        <geometry><box><size>2.4 3.8 0.2</size></box></geometry>
+        <material>
+          <ambient>0.95 0.95 0.95 1</ambient>
+          <diffuse>0.95 0.95 0.95 1</diffuse>
+        </material>
+      </visual>
+      <visual name="platform_3m">
+        <pose>1.2 -8.02 3.05 0 0 0</pose>
+        <geometry><box><size>2.4 3.8 0.2</size></box></geometry>
+        <material>
+          <ambient>0.95 0.95 0.95 1</ambient>
+          <diffuse>0.95 0.95 0.95 1</diffuse>
+        </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>

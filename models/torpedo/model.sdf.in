@@ -156,6 +156,52 @@
         <always_on>1</always_on>
         <update_rate>1000.0</update_rate>
       </sensor>
+
+      <!-- Front exploreHD camera at the nose tip. Half of the real 1920x1080 stream;
+           75.7 deg horizontal FOV matches the calibrated fx = 1236 px at 1920 wide. -->
+      <sensor name="front_camera" type="camera">
+        <pose>0.77 0 0 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>15</update_rate>
+        <topic>torpedo/front_camera/image</topic>
+        <gz_frame_id>camera_dwe</gz_frame_id>
+        <camera>
+          <horizontal_fov>1.3215</horizontal_fov>
+          <image>
+            <width>960</width>
+            <height>540</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>40</far>
+          </clip>
+          <camera_info_topic>torpedo/front_camera/camera_info</camera_info_topic>
+        </camera>
+      </sensor>
+
+      <!-- Sim-only ground-truth depth from the same viewpoint, for scoring the
+           monocular depth estimate and as a fallback depth source -->
+      <sensor name="front_depth_gt" type="depth_camera">
+        <pose>0.77 0 0 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>10</update_rate>
+        <topic>torpedo/front_camera/depth_gt</topic>
+        <gz_frame_id>camera_dwe</gz_frame_id>
+        <camera>
+          <horizontal_fov>1.3215</horizontal_fov>
+          <image>
+            <width>480</width>
+            <height>270</height>
+            <format>R_FLOAT32</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>20</far>
+          </clip>
+          <camera_info_topic>torpedo/front_camera/depth_gt/camera_info</camera_info_topic>
+        </camera>
+      </sensor>
     </link>
 
     <!-- Hydrodynamics plugin -->

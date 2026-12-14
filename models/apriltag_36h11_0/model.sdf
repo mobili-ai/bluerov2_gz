@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- AprilTag tag36h11 ID 0. Black square 0.5 m (the detector's tag size), white margin to 0.625 m.
+       The printed face points along the model's +x axis, upright along +z. -->
+  <model name="apriltag_36h11_0">
+    <static>true</static>
+    <link name="tag">
+      <visual name="face">
+        <pose>0.002 0 0 0 0 0</pose>
+        <geometry>
+          <box><size>0.004 0.625 0.625</size></box>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <specular>0 0 0 1</specular>
+          <pbr>
+            <metal>
+              <albedo_map>materials/textures/tag36h11_0.png</albedo_map>
+              <metalness>0</metalness>
+              <roughness>1</roughness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="miwok_dive_pool">
+
+    <!-- Base Gazebo plugins -->
+    <plugin
+      filename="gz-sim-physics-system"
+      name="gz::sim::systems::Physics">
+    </plugin>
+    <plugin
+      filename="gz-sim-user-commands-system"
+      name="gz::sim::systems::UserCommands">
+    </plugin>
+    <plugin
+      filename="gz-sim-scene-broadcaster-system"
+      name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+
+    <!-- IMU plugin manages all IMU sensors -->
+    <plugin filename="libgz-sim-imu-system.so"
+      name="gz::sim::systems::Imu">
+    </plugin>
+
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- Buoyancy plugin manages buoyancy for all models -->
+    <plugin
+      filename="gz-sim-buoyancy-system"
+      name="gz::sim::systems::Buoyancy">
+      <!-- Fluid density is 1 (air) above 0 and 1000 (water) below 0 -->
+      <graded_buoyancy>
+        <default_density>1000</default_density>
+        <density_change>
+          <above_depth>0.0</above_depth>
+          <density>1</density>
+        </density_change>
+      </graded_buoyancy>
+      <!-- Enable by model name -->
+      <enable>torpedo</enable>
+    </plugin>
+
+    <!-- World origin is the dive pool centre at the water surface.
+         Gazebo world frame is ENU: +x = east, +y = north.
+         Must match the SITL home passed with -l in torpedo_gazebo_launch.py. -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>38.0740277</latitude_deg>
+      <longitude_deg>-122.5785369</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Sun</uri>
+    </include>
+
+    <!-- Long axis runs along compass bearing 142.8 deg (SE) / 322.8 deg (NW),
+         i.e. yaw = 90 - 142.8 = -52.8 deg from east. Dive tower on the SW side. -->
+    <include>
+      <uri>model://miwok_dive_pool</uri>
+      <pose>0 0 0 0 0 -0.92154</pose>
+    </include>
+
+    <!-- AprilTag tag36h11 ID 0 (0.5 m) on the middle of the NW short wall, 2 m deep, facing into
+         the pool (SE). Pool frame (-11.43, 0, -2.0) rotated by the pool yaw. -->
+    <include>
+      <uri>model://apriltag_36h11_0</uri>
+      <pose>-6.9106 9.1044 -2.0 0 0 -0.92154</pose>
+    </include>
+
+    <!-- Spawn at the pool centre, 1 m deep, facing down the long axis (SE) -->
+    <include>
+      <uri>model://torpedo</uri>
+      <pose>0 0 -1.0 0 0 -0.92154</pose>
+    </include>
+
+    <!-- Red = east (+x), green = north (+y) -->
+    <include>
+      <uri>model://axes</uri>
+      <pose>0 0 0.2 0 0 0</pose>
+      <plugin filename="gz-sim-label-system" name="gz::sim::systems::Label">
+        <label>150</label>
+      </plugin>
+    </include>
+
+  </world>
+</sdf>
