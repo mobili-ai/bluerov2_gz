@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<sdf version="1.9">
+  <model name="bluerov2_heavy_chaser">
+    <pose>0 0 0 0 0 0</pose>
+
+    <!-- BlueROV2 Heavy body without thrusters or ArduSub: moved by body-frame velocity commands
+         on /model/<name>/cmd_vel (gz.msgs.Twist), pose out on /model/<name>/odometry. -->
+    <link name="base_link">
+      <!-- Neutrally buoyant: mass == collision volume * 1000 kg/m^3 for the world buoyancy system -->
+      <inertial>
+        <mass>66.75</mass>
+        <inertia>
+          <ixx>2.20</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1.52</iyy>
+          <iyz>0</iyz>
+          <izz>2.99</izz>
+        </inertia>
+      </inertial>
+
+      <visual name="base_link_visual">
+        <geometry>
+          <mesh>
+            <uri>model://bluerov2_heavy/meshes/bluerov2_heavy.dae</uri>
+            <scale>0.025 0.025 0.025</scale>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <!-- Outer envelope of the Heavy (457 x 575 x 254 mm) -->
+      <collision name="base_link_collision">
+        <pose>0.0 0.0 0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.457 0.575 0.254</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+
+    <plugin
+      filename="gz-sim-velocity-control-system"
+      name="gz::sim::systems::VelocityControl">
+    </plugin>
+
+    <plugin
+      filename="gz-sim-odometry-publisher-system"
+      name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_publish_frequency>20</odom_publish_frequency>
+    </plugin>
+  </model>
+</sdf>
